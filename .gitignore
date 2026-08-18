@@ -1,0 +1,23 @@
+# Environnement
+.env
+.env.*
+
+# Docker
+docker-data/
+
+# IDE
+.vscode/
+.idea/
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# PHP
+vendor/
+
+# Node
+node_modules/

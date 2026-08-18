@@ -1,0 +1,24 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /
+
+# Bloquer accès direct aux fichiers PHP de config et api
+RewriteRule ^config/ - [F,L]
+RewriteRule ^api/.*\.php$ - [F,L]
+
+# Laisser passer les fichiers existants (css, js, images)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Tout le reste → index.php
+RewriteRule ^ index.php [L]
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+</IfModule>

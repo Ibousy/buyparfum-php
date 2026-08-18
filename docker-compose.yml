@@ -1,0 +1,19 @@
+services:
+  php:
+    build: .
+    container_name: buyparfum
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    container_name: buyparfum-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: buyparfum
+      MYSQL_USER: buyparfum
+      MYSQL_PASSWORD: buyparfum
+    ports:
+      - "3306:3306"
